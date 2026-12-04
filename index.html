@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-    <!-- تنظیم رنگ نوار مرورگر و موبایل (هماهنگ با رنگ پنل) -->
     <meta name="theme-color" content="#140912">
     <meta name="msapplication-navbutton-color" content="#140912">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
     <title>𝑭𝒓𝒆𝒆𝒏𝒆𝒕𝒗𝒕 Panel</title>
     <style>
         :root {
@@ -62,7 +59,6 @@
             overflow-x: hidden;
         }
 
-        /* نوارهای ثابت بالا و پایین برای یکدستی رنگ */
         .chrome-edge-top,
         .chrome-edge-bottom {
             position: fixed;
@@ -86,7 +82,6 @@
             box-shadow: 0 -4px 18px rgba(24, 11, 22, 0.9);
         }
 
-        /* هاله‌های روشن پس‌زمینه */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -125,169 +120,6 @@
             100% { transform: translate(24px, 28px) scale(1.1); }
         }
 
-        /* صفحه بوت اولیه (۲۵ ثانیه) */
-        .boot-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 3000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 36px 20px 44px;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(251, 113, 133, 0.34) 0%, transparent 48%),
-                radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.3) 0%, transparent 48%),
-                linear-gradient(160deg, rgba(28, 12, 26, 0.96), rgba(16, 10, 22, 0.98));
-            backdrop-filter: blur(18px);
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-
-        .boot-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .boot-top-banner {
-            text-align: center;
-            max-width: 460px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(56, 189, 248, 0.38);
-            border-radius: 20px;
-            padding: 14px 18px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px var(--electric-glow);
-        }
-
-        .boot-top-title {
-            font-size: 1rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, #ffe4e6, var(--accent-cherry), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 4px;
-        }
-
-        .boot-top-desc {
-            font-size: 0.8rem;
-            color: var(--text-sub);
-            line-height: 1.6;
-        }
-
-        .boot-center {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 16px;
-            max-width: 420px;
-        }
-
-        .boot-visual-box {
-            position: relative;
-            width: 128px;
-            height: 128px;
-            border-radius: 50%;
-            background: rgba(38, 18, 36, 0.72);
-            border: 2px solid var(--card-border-1);
-            box-shadow: 0 0 28px var(--accent-glow), 0 0 22px var(--electric-glow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            animation: bootPulseFloat 2.8s ease-in-out infinite alternate;
-        }
-
-        .boot-visual-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .boot-fallback-badge {
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--accent-cherry), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        @keyframes bootPulseFloat {
-            0% { transform: translateY(0) scale(1); }
-            100% { transform: translateY(-7px) scale(1.05); }
-        }
-
-        .boot-brand-name {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            background: linear-gradient(90deg, #ffe4e6, var(--accent-cherry), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px var(--accent-glow);
-        }
-
-        .boot-subtext {
-            font-size: 0.9rem;
-            color: var(--text-sub);
-            line-height: 1.7;
-        }
-
-        .boot-spinner-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin-top: 6px;
-        }
-
-        .boot-spinner {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 3.5px solid rgba(255, 255, 255, 0.14);
-            border-top-color: var(--accent-cherry);
-            border-right-color: var(--accent-blue);
-            box-shadow: 0 0 16px var(--electric-glow);
-            animation: spinRing 1.05s linear infinite;
-        }
-
-        @keyframes spinRing {
-            to { transform: rotate(360deg); }
-        }
-
-        .boot-caption {
-            font-size: 0.85rem;
-            color: #7dd3fc;
-            font-weight: 600;
-        }
-
-        .boot-bottom {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .skip-boot-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(251, 113, 133, 0.45);
-            color: var(--text-main);
-            padding: 8px 20px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .skip-boot-btn:hover {
-            background: rgba(56, 189, 248, 0.2);
-            border-color: var(--accent-blue);
-            color: #7dd3fc;
-        }
-
-        /* محتوای اصلی پنل */
         .container {
             width: 100%;
             max-width: 520px;
@@ -349,7 +181,6 @@
         .main-logo:hover {
             transform: translateY(-3px) scale(1.05);
             border-color: var(--accent-cherry);
-            box-shadow: 0 0 32px var(--accent-glow), 0 0 22px var(--electric-glow);
         }
 
         .online-dot {
@@ -362,20 +193,12 @@
             border: 3px solid var(--bar-color);
             border-radius: 50%;
             box-shadow: 0 0 10px var(--accent-green);
-            animation: online-pulse 1.5s infinite ease-in-out;
-        }
-
-        @keyframes online-pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 255, 119, 0.7); }
-            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(34, 255, 119, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 255, 119, 0); }
         }
 
         .panel-header h1 {
             font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: 1px;
-            text-shadow: 0 0 12px rgba(251, 113, 133, 0.45), 0 0 20px rgba(56, 189, 248, 0.35);
             display: flex;
             flex-direction: column;
             gap: 2px;
@@ -402,14 +225,7 @@
             -webkit-text-fill-color: var(--accent-green);
             color: var(--accent-green);
             font-size: 1.5rem;
-            animation: pulse-glow 1.2s infinite alternate ease-in-out;
-            display: inline-block;
             filter: drop-shadow(0 0 8px var(--accent-green));
-        }
-
-        @keyframes pulse-glow {
-            0% { opacity: 0.4; transform: scale(0.92); filter: drop-shadow(0 0 3px var(--accent-green)); }
-            100% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 12px var(--accent-green)); }
         }
 
         .panel-header p {
@@ -506,28 +322,6 @@
             font-weight: 500;
         }
 
-        .download-gif-box {
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-        }
-
-        .download-gif-box img {
-            width: 15px !important;
-            height: 15px !important;
-            object-fit: contain;
-            padding: 2px;
-            background: linear-gradient(135deg, var(--accent-cherry), var(--accent-cherry-deep));
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 5px;
-            box-shadow: 0 0 8px var(--accent-glow);
-        }
-
         .platforms-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -536,7 +330,6 @@
         }
 
         .platform-btn {
-            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -545,7 +338,7 @@
             background: var(--button-bg);
             border: 1px solid var(--button-border);
             border-radius: 10px;
-            padding: 8px 2px 4px 2px;
+            padding: 8px 2px 6px 2px;
             color: var(--text-main);
             text-decoration: none;
             font-size: 0.7rem;
@@ -557,7 +350,6 @@
             width: 24px;
             height: 24px;
             object-fit: contain;
-            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
         }
 
         .platform-btn:hover {
@@ -565,7 +357,6 @@
             border-color: var(--accent-blue);
             color: #7dd3fc;
             transform: translateY(-2px);
-            box-shadow: 0 0 12px var(--electric-glow);
         }
 
         .security-badge {
@@ -582,238 +373,13 @@
             text-align: center;
         }
 
-        .info-section {
-            direction: rtl;
-        }
-
-        .info-section h3 {
-            font-size: 1.1rem;
-            margin-bottom: 14px;
-            color: #7dd3fc;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-            padding-bottom: 8px;
-        }
-
-        .steps-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .step-item {
-            display: flex;
-            gap: 14px;
-            align-items: flex-start;
-        }
-
-        .step-number {
-            background: linear-gradient(135deg, rgba(251, 113, 133, 0.28), rgba(56, 189, 248, 0.28));
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            color: #bae6fd;
-            font-size: 0.85rem;
-            font-weight: bold;
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .step-text h4 {
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-            color: #ffffff;
-        }
-
-        .step-text p {
-            font-size: 0.83rem;
-            color: var(--text-sub);
-            line-height: 1.5;
-        }
-
-        .about-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(251, 113, 133, 0.38);
-            padding: 12px 16px;
-            border-radius: 14px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: right;
-        }
-
-        .about-btn:hover {
-            background: var(--button-hover);
-            border-color: var(--accent-blue);
-            color: #7dd3fc;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(12, 6, 14, 0.68);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-box {
-            background: rgba(34, 16, 30, 0.88);
-            border: 1.5px solid var(--accent-blue);
-            border-radius: 24px;
-            padding: 24px;
-            width: 90%;
-            max-width: 400px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 22px var(--electric-glow);
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-            direction: rtl;
-        }
-
-        .modal-overlay.active .modal-box {
-            transform: translateY(0);
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-            padding-bottom: 10px;
-        }
-
-        .modal-header h3 {
-            color: #7dd3fc;
-            font-size: 1.1rem;
-        }
-
-        .close-modal-btn {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 1.4rem;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .close-modal-btn:hover {
-            color: var(--accent-cherry);
-        }
-
-        .modal-content p {
-            font-size: 0.9rem;
-            color: var(--text-sub);
-            line-height: 1.7;
-        }
-
-        /* لینک شناور تلگرام */
-        .floating-telegram-link {
-            position: fixed;
-            bottom: 22px;
-            left: 22px;
-            z-index: 2500;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #fb7185);
-            color: #ffffff;
-            text-decoration: none;
-            border: 2px solid rgba(255, 255, 255, 0.55);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 20px var(--electric-glow);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .floating-telegram-link:hover {
-            transform: translateY(-4px) scale(1.06);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 24px var(--accent-glow);
-        }
-
-        .floating-telegram-link svg {
-            width: 25px;
-            height: 25px;
-            fill: currentColor;
-        }
-
         .panel-footer {
             text-align: center;
             padding: 10px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
-        }
-
-        .footer-github-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, rgba(251, 113, 133, 0.22), rgba(56, 189, 248, 0.2));
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 10px 20px;
-            border-radius: 14px;
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .footer-github-link svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        .footer-github-link:hover {
-            background: rgba(56, 189, 248, 0.24);
-            border-color: var(--accent-blue);
-            color: #7dd3fc;
-            transform: translateY(-2px);
-            box-shadow: 0 0 16px var(--electric-glow);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-sub);
-            text-decoration: none;
-            font-size: 0.8rem;
-            transition: color 0.2s ease;
-        }
-
-        .footer-links a:hover {
-            color: #7dd3fc;
+            gap: 10px;
         }
 
         .copyright {
@@ -821,48 +387,9 @@
             color: var(--text-sub);
             direction: ltr;
         }
-
-        @media (max-width: 420px) {
-            .clients-grid-container {
-                gap: 10px;
-            }
-            .client-inner-card {
-                padding: 8px 6px;
-            }
-            .title-area h2 {
-                font-size: 0.82rem;
-            }
-        }
     </style>
 </head>
 <body>
-    <!-- صفحه بوت اولیه ۲۵ ثانیه‌ای -->
-    <div class="boot-screen" id="bootScreen">
-        <div class="boot-top-banner">
-            <div class="boot-top-title">معرفی پنل 𝑭𝒓𝒆𝒆𝒏𝒆𝒕𝒗𝒕 Panel</div>
-            <div class="boot-top-desc">دسترسی سریع و یکپارچه به کلاینت‌ها، ابزارهای اتصال و کانفیگ‌های به‌روز شبکه</div>
-        </div>
-
-        <div class="boot-center">
-            <div class="boot-visual-box">
-                <img src="YOUR_TELEGRAM_PROFILE_IMAGE.jpg" alt="Freenetvt Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <span class="boot-fallback-badge" style="display:none;">FV</span>
-            </div>
-
-            <div class="boot-brand-name">Freenetvt</div>
-            <p class="boot-subtext">در حال آماده‌سازی محیط پنل و بارگذاری کلاینت‌ها برای اتصال سریع و پایدار...</p>
-
-            <div class="boot-spinner-wrap">
-                <div class="boot-spinner"></div>
-                <div class="boot-caption" id="bootTimerText">انتقال خودکار تا ۲۵ ثانیه...</div>
-            </div>
-        </div>
-
-        <div class="boot-bottom">
-            <button class="skip-boot-btn" type="button" onclick="enterMainPanel()">ورود سریع به پنل</button>
-        </div>
-    </div>
-
     <div class="chrome-edge-top" aria-hidden="true"></div>
     <div class="chrome-edge-bottom" aria-hidden="true"></div>
 
@@ -872,13 +399,11 @@
     </div>
 
     <div class="container">
-        <!-- کادر اصلی کل پنل -->
         <div class="main-panel-box">
-            <!-- ۱. هدر اصلی پنل -->
             <header class="panel-header">
                 <div class="logo-wrapper">
-                    <a href="https://t.me/YOUR_CHANNEL_USERNAME" class="main-logo" target="_blank" aria-label="Telegram Channel">
-                        <img src="YOUR_TELEGRAM_PROFILE_IMAGE.jpg" alt="Telegram Channel Profile">
+                    <a href="https://t.me/Freenetvt" class="main-logo" target="_blank" rel="noopener noreferrer" aria-label="Telegram Channel">
+                        <img src="./Freenetvt_logo.omg" alt="Telegram Channel Profile">
                     </a>
                     <div class="online-dot" title="آنلاین"></div>
                 </div>
@@ -889,47 +414,36 @@
                         <span class="green-lightning">⚡</span>
                     </span>
                 </h1>
-                <p>ساخته شده توسط کانتال تلگرامی freenetvt Hub</p>
+                <p>پنل مدیریت مرکزی کلاینت‌ها و کانفیگ‌های Freenetvt</p>
             </header>
 
-            <!-- کلاینت‌ها (دو ستونه - ۶ کارت) -->
             <div class="clients-grid-container">
-
                 <!-- ۱. کارت Sing-box -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <a href="singbox.html" class="card-header-link" target="_blank">
+                        <a id="singboxPanelLink" href="https://freenetvt.github.io/singbox/" class="card-header-link">
                             <div class="logo-box">
                                 <img src="logo/singbox.png" alt="Sing-box Logo">
                             </div>
                             <div class="title-area">
                                 <h2>Sing-box</h2>
-                                <p>ورود به پنل</p>
+                                <p>ورود به پنل سینگ‌باکس</p>
                             </div>
                         </a>
                         <div class="platforms-grid">
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="download.gif" alt="Download Anim">
-                                </div>
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
                                 <img src="logo/android.png" alt="Android">
                                 <span>Android</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="download.gif" alt="Download Anim">
-                                </div>
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
                                 <img src="logo/app_store.png" alt="iOS">
                                 <span>iOS</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="download.gif" alt="Download Anim">
-                                </div>
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
                                 <img src="windows.jpg" alt="Windows">
                                 <span>Windows</span>
                             </a>
-                            <a href="#" class="platform-btn">
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
                                 <img src="linux.jpg" alt="Linux">
                                 <span>Linux</span>
                             </a>
@@ -941,38 +455,29 @@
                 <!-- ۲. کارت Hiddify -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <a href="https://your-hiddify-panel.com" class="card-header-link" target="_blank">
+                        <a href="#hiddify" class="card-header-link">
                             <div class="logo-box">
                                 <img src="logo/hiddify.png" alt="Hiddify Logo">
                             </div>
                             <div class="title-area">
                                 <h2>Hiddify</h2>
-                                <p>ورود به پنل</p>
+                                <p>پنل ایدیکو</p>
                             </div>
                         </a>
                         <div class="platforms-grid">
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#hiddify" class="platform-btn">
                                 <img src="logo/android.png" alt="Android">
                                 <span>Android</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#hiddify" class="platform-btn">
                                 <img src="logo/app_store.png" alt="iOS">
                                 <span>iOS</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#hiddify" class="platform-btn">
                                 <img src="windows.jpg" alt="Windows">
                                 <span>Windows</span>
                             </a>
-                            <a href="#" class="platform-btn">
+                            <a href="#hiddify" class="platform-btn">
                                 <img src="linux.jpg" alt="Linux">
                                 <span>Linux</span>
                             </a>
@@ -984,81 +489,29 @@
                 <!-- ۳. کارت v2rayN -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <a href="xray.html" class="card-header-link" target="_blank">
+                        <a href="#v2ray" class="card-header-link">
                             <div class="logo-box">
-                                <img src="logo/v2ray.png" alt="V2Ray Logo">
+                                <img src="logo/v2ray.png" alt="v2ray Logo">
                             </div>
                             <div class="title-area">
                                 <h2>v2rayN</h2>
-                                <p>ورود به پنل</p>
+                                <p>پنل ویتورای</p>
                             </div>
                         </a>
                         <div class="platforms-grid">
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#v2ray" class="platform-btn">
                                 <img src="logo/android.png" alt="Android">
                                 <span>Android</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#v2ray" class="platform-btn">
                                 <img src="logo/app_store.png" alt="iOS">
                                 <span>iOS</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
-                                <img src="logo/windows.jpg" alt="Windows">
-                                <span>Windows</span>
-                            </a>
-                            <a href="#" class="platform-btn">
-                                <img src="linux.jpg" alt="Linux">
-                                <span>Linux</span>
-                            </a>
-                            <div class="security-badge">امن و سریع</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ۴. کارت WireGuard -->
-                <div class="client-outer-card">
-                    <div class="client-inner-card">
-                        <a href="https://your-wireguard-panel.com" class="card-header-link" target="_blank">
-                            <div class="logo-box">
-                                <img src="logo/wireguard.png" alt="WireGuard Logo">
-                            </div>
-                            <div class="title-area">
-                                <h2>WireGuard</h2>
-                                <p>ورود به پنل</p>
-                            </div>
-                        </a>
-                        <div class="platforms-grid">
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
-                                <img src="logo/android.png" alt="Android">
-                                <span>Android</span>
-                            </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
-                                <img src="logo/app_store.png" alt="iOS">
-                                <span>iOS</span>
-                            </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#v2ray" class="platform-btn">
                                 <img src="windows.jpg" alt="Windows">
                                 <span>Windows</span>
                             </a>
-                            <a href="#" class="platform-btn">
+                            <a href="#v2ray" class="platform-btn">
                                 <img src="linux.jpg" alt="Linux">
                                 <span>Linux</span>
                             </a>
@@ -1067,84 +520,32 @@
                     </div>
                 </div>
 
-                <!-- ۵. کارت Npvtunnel -->
+                <!-- ۴. کارت OpenVPN -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <a href="npvtunnel.html" class="card-header-link" target="_blank">
-                            <div class="logo-box">
-                                <img src="logo/npvtunnel.png" alt="Npvtunnel Logo">
-                            </div>
-                            <div class="title-area">
-                                <h2>Npvtunnel</h2>
-                                <p>ورود به پنل</p>
-                            </div>
-                        </a>
-                        <div class="platforms-grid">
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
-                                <img src="logo/android.png" alt="Android">
-                                <span>Android</span>
-                            </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
-                                <img src="logo/app_store.png" alt="iOS">
-                                <span>iOS</span>
-                            </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
-                                <img src="windows.jpg" alt="Windows">
-                                <span>Windows</span>
-                            </a>
-                            <a href="#" class="platform-btn">
-                                <img src="linux.jpg" alt="Linux">
-                                <span>Linux</span>
-                            </a>
-                            <div class="security-badge">امن و سریع</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ۶. کارت OpenVPN -->
-                <div class="client-outer-card">
-                    <div class="client-inner-card">
-                        <a href="openvpn.html" class="card-header-link" target="_blank">
+                        <a href="#openvpn" class="card-header-link">
                             <div class="logo-box">
                                 <img src="logo/openvpn.png" alt="OpenVPN Logo">
                             </div>
                             <div class="title-area">
                                 <h2>OpenVPN</h2>
-                                <p>ورود به پنل</p>
+                                <p>پنل اوپن وی‌پی‌ان</p>
                             </div>
                         </a>
                         <div class="platforms-grid">
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#openvpn" class="platform-btn">
                                 <img src="logo/android.png" alt="Android">
                                 <span>Android</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#openvpn" class="platform-btn">
                                 <img src="logo/app_store.png" alt="iOS">
                                 <span>iOS</span>
                             </a>
-                            <a href="#" class="platform-btn">
-                                <div class="download-gif-box">
-                                    <img src="logo/download.gif" alt="Download Anim">
-                                </div>
+                            <a href="#openvpn" class="platform-btn">
                                 <img src="windows.jpg" alt="Windows">
                                 <span>Windows</span>
                             </a>
-                            <a href="#" class="platform-btn">
+                            <a href="#openvpn" class="platform-btn">
                                 <img src="linux.jpg" alt="Linux">
                                 <span>Linux</span>
                             </a>
@@ -1153,131 +554,86 @@
                     </div>
                 </div>
 
-            </div>
+                <!-- ۵. کارت WireGuard -->
+                <div class="client-outer-card">
+                    <div class="client-inner-card">
+                        <a href="#wireguard" class="card-header-link">
+                            <div class="logo-box">
+                                <img src="logo/wireguard.png" alt="WireGuard Logo">
+                            </div>
+                            <div class="title-area">
+                                <h2>WireGuard</h2>
+                                <p>پنل وایرگارد</p>
+                            </div>
+                        </a>
+                        <div class="platforms-grid">
+                            <a href="#wireguard" class="platform-btn">
+                                <img src="logo/android.png" alt="Android">
+                                <span>Android</span>
+                            </a>
+                            <a href="#wireguard" class="platform-btn">
+                                <img src="logo/app_store.png" alt="iOS">
+                                <span>iOS</span>
+                            </a>
+                            <a href="#wireguard" class="platform-btn">
+                                <img src="windows.jpg" alt="Windows">
+                                <span>Windows</span>
+                            </a>
+                            <a href="#wireguard" class="platform-btn">
+                                <img src="linux.jpg" alt="Linux">
+                                <span>Linux</span>
+                            </a>
+                            <div class="security-badge">امن و سریع</div>
+                        </div>
+                    </div>
+                </div>
 
-            <!-- بخش راهنما -->
-            <div class="info-section">
-                <h3>راهنمای اتصال</h3>
-                <div class="steps-list">
-                    <div class="step-item">
-                        <div class="step-number">۱</div>
-                        <div class="step-text">
-                            <h4>دانلود کلاینت</h4>
-                            <p>نرم‌افزار مناسب سیستم‌عامل خود را از لیست بالا دانلود و نصب کنید.</p>
-                        </div>
-                    </div>
-                    <div class="step-item">
-                        <div class="step-number">۲</div>
-                        <div class="step-text">
-                            <h4>دریافت کانفیگ</h4>
-                            <p>ورود به پنل کلاینت مدنظر برای دریافت لینک اشتراک یا فایل تنظیمات.</p>
-                        </div>
-                    </div>
-                    <div class="step-item">
-                        <div class="step-number">۳</div>
-                        <div class="step-text">
-                            <h4>اتصال به شبکه</h4>
-                            <p>وارد کردن لینک اشتراک در نرم‌افزار و فعال‌سازی اتصال امن.</p>
+                <!-- ۶. کارت پنل ششم -->
+                <div class="client-outer-card">
+                    <div class="client-inner-card">
+                        <a href="#panel6" class="card-header-link">
+                            <div class="logo-box">
+                                <img src="logo/panel6.png" alt="Panel 6 Logo">
+                            </div>
+                            <div class="title-area">
+                                <h2>Panel 6</h2>
+                                <p>پنل اختصاصی ششم</p>
+                            </div>
+                        </a>
+                        <div class="platforms-grid">
+                            <a href="#panel6" class="platform-btn">
+                                <img src="logo/android.png" alt="Android">
+                                <span>Android</span>
+                            </a>
+                            <a href="#panel6" class="platform-btn">
+                                <img src="logo/app_store.png" alt="iOS">
+                                <span>iOS</span>
+                            </a>
+                            <a href="#panel6" class="platform-btn">
+                                <img src="windows.jpg" alt="Windows">
+                                <span>Windows</span>
+                            </a>
+                            <a href="#panel6" class="platform-btn">
+                                <img src="linux.jpg" alt="Linux">
+                                <span>Linux</span>
+                            </a>
+                            <div class="security-badge">امن و سریع</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- دکمه درباره ما -->
-            <div class="info-section">
-                <button class="about-btn" type="button" onclick="openAboutModal()">
-                    <span>درباره ما</span>
-                    <span>ℹ️</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- فوتر -->
-        <footer class="panel-footer">
-            <a href="https://github.com" class="footer-github-link" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub Repository
-            </a>
-            <div class="footer-links">
-                <a href="#">قوانین استفاده</a>
-                <span>•</span>
-                <a href="#">پشتیبانی</a>
-                <span>•</span>
-                <a href="#">وضعیت سرورها</a>
-            </div>
-            <div class="copyright">
-                © 2026 FreenetVT. All rights reserved.
-            </div>
-        </footer>
-    </div>
-
-    <!-- لینک شناور تلگرام -->
-    <a id="floatingTelegramLink" href="https://t.me/freenetvt" class="floating-telegram-link" target="_blank" rel="noopener noreferrer" aria-label="کانال تلگرام Freenetvt" title="کانال تلگرام Freenetvt">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.48.96-.73 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.33.02.07.02.21.01.33z"/></svg>
-    </a>
-
-    <!-- پنل پاپ‌آپ درباره ما -->
-    <div class="modal-overlay" id="aboutModal" onclick="handleBackdropClick(event)">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>درباره FreenetVT</h3>
-                <button class="close-modal-btn" type="button" onclick="closeAboutModal()">&times;</button>
-            </div>
-            <div class="modal-content">
-                <p>پنل مدیریت و دسترسی سریع به کلاینت‌ها و کانفیگ‌های FreenetVT با طراحی گلس‌مورفیسم روشن‌تر و ترکیب رنگ قرمز گیلاسی و آبی برقی.</p>
-            </div>
+            <footer class="panel-footer">
+                <div class="copyright">© Freenetvt Hub</div>
+            </footer>
         </div>
     </div>
 
     <script>
-        let remainingBootSeconds = 25;
-        let bootIntervalId = null;
-
-        function updateBootTimerLabel() {
-            const label = document.getElementById("bootTimerText");
-            if (label) {
-                label.textContent = `انتقال خودکار تا ${remainingBootSeconds} ثانیه...`;
-            }
-        }
-
-        function enterMainPanel() {
-            if (bootIntervalId) {
-                clearInterval(bootIntervalId);
-                bootIntervalId = null;
-            }
-            const bootEl = document.getElementById("bootScreen");
-            if (bootEl) {
-                bootEl.classList.add("hidden");
-            }
-        }
-
-        function startBootSequence() {
-            updateBootTimerLabel();
-            bootIntervalId = setInterval(() => {
-                remainingBootSeconds -= 1;
-                if (remainingBootSeconds <= 0) {
-                    enterMainPanel();
-                } else {
-                    updateBootTimerLabel();
-                }
-            }, 1000);
-        }
-
-        function openAboutModal() {
-            document.getElementById("aboutModal").classList.add("active");
-        }
-
-        function closeAboutModal() {
-            document.getElementById("aboutModal").classList.remove("active");
-        }
-
-        function handleBackdropClick(event) {
-            if (event.target.id === "aboutModal") {
-                closeAboutModal();
-            }
-        }
-
-        startBootSequence();
+        const SINGBOX_PANEL_URL = 'https://freenetvt.github.io/singbox/';
+        document.querySelectorAll('#singboxPanelLink, .client-outer-card:first-child .platform-btn').forEach(el => {
+            el.setAttribute('href', SINGBOX_PANEL_URL);
+        });
     </script>
 </body>
 </html>

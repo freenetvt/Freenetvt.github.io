@@ -12,7 +12,6 @@ RAW_LINKS = [
     "https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/all/data.txt",
     "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/socks5/data.txt",
     "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/all/data.txt",
-    "https://t.me/meliproxyy",
     "https://t.me/vpnbak",
     "https://t.me/v2ray_free_conf",
     "https://t.me/Gp_config",
@@ -50,6 +49,42 @@ URI_REGEX = re.compile(
     r"(?:vmess|vless|trojan|ss|ssr|http|https|socks4|socks5)://[^\s<>\"\\]+",
     re.IGNORECASE,
 )
+
+
+def load_remote_sources_from_private_repo() -> list[str]:
+    repo = os.getenv("PRIVATE_SOURCES_REPO", "freenetvt/channels.list").strip()
+    file_path = os.getenv("PRIVATE_SOURCES_PATH", "channels/sources.txt").strip()
+    token = os.getenv("PRIVATE_SOURCES_TOKEN", "").strip()
+
+    if not repo or not token:
+        return []
+
+    api_url = f"https://api.github.com/repos/{repo}/contents/{file_path}"
+    try:
+        req = urllib.request.Request(
+            api_url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "Freenetvt-Pool-Updater",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+        if isinstance(data, dict) and data.get("encoding") == "base64" and data.get("content"):
+            decoded = base64.b64decode(data["content"]).decode("utf-8", errors="ignore")
+            urls: list[str] = []
+            for line in decoded.splitlines():
+                u = line.strip()
+                if not u or u.startswith("#"):
+                    continue
+                urls.append(u)
+            return urls
+    except Exception as e:
+        print(f"Warning: failed to load private sources ({repo}/{file_path}): {e}")
+
+    return []
 
 
 def normalize_source_url(url: str) -> tuple[str, str]:
@@ -127,9 +162,9 @@ def canonical_key(uri: str) -> str:
 
     if scheme == "vmess":
         try:
-            b64_part = u.split("://", 1)[1].split("#", 1)[0]
-            pad = "=" * ((4 - len(b64_part) % 4) % 4)
-            data = json.loads(base64.b64decode(b64_part + pad).decode("utf-8", errors="ignore"))
+            b64_part = u[8:].split("#", 1)[0].split("?", 1)[0].strip()
+            b64_part += "=" * ((-len(b64_part)) % 4)
+            data = json.loads(base64.b64decode(b64_part).decode("utf-8", errors="ignore"))
             if isinstance(data, dict):
                 core = {
                     "scheme": "vmess",
@@ -171,14 +206,20 @@ def load_existing_sub(path: str = "sub.txt") -> list[str]:
         return []
     try:
         with open(path, "r", encoding="utf-8", errors="ignore") as f:
-            lines = [line.strip() for line in f.read().splitlines() if line.strip().startswith(PROTOCOLS)]
-        return lines
+            return [line.strip() for line in f.read().splitlines() if line.strip().startswith(PROTOCOLS)]
     except Exception:
         return []
 
 
 def main() -> None:
-    sources = list(dict.fromkeys(RAW_LINKS))
+    remote_sources = load_remote_sources_from_private_repo()
+    if remote_sources:
+        print(f"Loaded {len(remote_sources)} sources from private repo")
+        sources = list(dict.fromkeys(remote_sources))
+    else:
+        print("Using fallback RAW_LINKS")
+        sources = list(dict.fromkeys(RAW_LINKS))
+
     # کلید یکتا -> لینک تگ‌خورده نهایی (اولویت با کانفیگ‌های تازه‌دریافت‌شده است تا تکراری ایجاد نشود)
     by_key: dict[str, str] = {}
 

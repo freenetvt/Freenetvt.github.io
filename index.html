@@ -358,18 +358,65 @@
             padding: 7px 10px;
             text-align: right;
             line-height: 1.35;
+            transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .update-badge .update-label {
             font-size: 0.68rem;
             color: #7dd3fc;
             font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .update-status-dot {
+            display: none;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            flex-shrink: 0;
+        }
+
+        .update-badge.is-updated .update-status-dot {
+            display: inline-block;
+            animation: updateBlink 1.3s infinite ease-in-out;
+        }
+
+        @keyframes updateBlink {
+            0%, 100% {
+                opacity: 0.35;
+                transform: scale(0.85);
+                box-shadow: 0 0 3px var(--accent-green);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.25);
+                box-shadow: 0 0 10px var(--accent-green);
+            }
         }
 
         .update-badge .update-time {
             font-size: 0.72rem;
             color: var(--text-sub);
             font-weight: 600;
+        }
+
+        .update-badge.is-updated {
+            background: rgba(34, 255, 119, 0.1);
+            border-color: rgba(34, 255, 119, 0.55);
+            box-shadow: 0 0 12px rgba(34, 255, 119, 0.16);
+        }
+
+        .update-badge.is-updated .update-label {
+            color: #86efac;
+        }
+
+        .update-badge.is-updated .update-time {
+            color: var(--accent-green);
+            text-shadow: 0 0 8px rgba(34, 255, 119, 0.35);
         }
 
         .platforms-grid {
@@ -740,7 +787,10 @@
                                 <h2>v2rayNG</h2>
                             </div>
                             <div class="update-badge" data-panel="v2rayng">
-                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-label">
+                                    <span class="update-status-dot" aria-hidden="true"></span>
+                                    <span>به‌روزرسانی</span>
+                                </span>
                                 <span class="update-time">ثبت‌نشده</span>
                             </div>
                         </div>
@@ -781,7 +831,10 @@
                                 <h2>Sing-box</h2>
                             </div>
                             <div class="update-badge" data-panel="singbox">
-                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-label">
+                                    <span class="update-status-dot" aria-hidden="true"></span>
+                                    <span>به‌روزرسانی</span>
+                                </span>
                                 <span class="update-time">ثبت‌نشده</span>
                             </div>
                         </div>
@@ -822,7 +875,10 @@
                                 <h2>Hiddify</h2>
                             </div>
                             <div class="update-badge" data-panel="hiddify">
-                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-label">
+                                    <span class="update-status-dot" aria-hidden="true"></span>
+                                    <span>به‌روزرسانی</span>
+                                </span>
                                 <span class="update-time">ثبت‌نشده</span>
                             </div>
                         </div>
@@ -863,7 +919,10 @@
                                 <h2>OpenVPN</h2>
                             </div>
                             <div class="update-badge" data-panel="openvpn">
-                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-label">
+                                    <span class="update-status-dot" aria-hidden="true"></span>
+                                    <span>به‌روزرسانی</span>
+                                </span>
                                 <span class="update-time">ثبت‌نشده</span>
                             </div>
                         </div>
@@ -904,7 +963,10 @@
                                 <h2>WireGuard</h2>
                             </div>
                             <div class="update-badge" data-panel="wireguard">
-                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-label">
+                                    <span class="update-status-dot" aria-hidden="true"></span>
+                                    <span>به‌روزرسانی</span>
+                                </span>
                                 <span class="update-time">ثبت‌نشده</span>
                             </div>
                         </div>
@@ -945,7 +1007,10 @@
                                 <h2>NPV Tunnel</h2>
                             </div>
                             <div class="update-badge" data-panel="npvtunnel">
-                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-label">
+                                    <span class="update-status-dot" aria-hidden="true"></span>
+                                    <span>به‌روزرسانی</span>
+                                </span>
                                 <span class="update-time">ثبت‌نشده</span>
                             </div>
                         </div>
@@ -1085,9 +1150,12 @@
                 const key = badge.getAttribute('data-panel');
                 const timeEl = badge.querySelector('.update-time');
                 const val = PANEL_UPDATES[key];
+                const cleanVal = (val && String(val).trim()) ? String(val).trim() : '';
+
                 if (timeEl) {
-                    timeEl.textContent = (val && String(val).trim()) ? String(val).trim() : 'ثبت‌نشده';
+                    timeEl.textContent = cleanVal || 'ثبت‌نشده';
                 }
+                badge.classList.toggle('is-updated', Boolean(cleanVal));
             });
         }
 

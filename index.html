@@ -19,8 +19,8 @@
             --inner-card-bg: rgba(20, 14, 28, 0.58);
             --card-border-1: rgba(251, 113, 133, 0.68);
             --card-border-2: rgba(56, 189, 248, 0.55);
-            --text-main: #f3d5dc;
-            --text-sub: #c9b3be;
+            --text-main: #ffffff;
+            --text-sub: #e2d5de;
             --button-bg: rgba(255, 255, 255, 0.11);
             --button-border: rgba(255, 255, 255, 0.22);
             --button-hover: rgba(56, 189, 248, 0.25);
@@ -56,7 +56,7 @@
             color: var(--text-main);
             display: flex;
             justify-content: center;
-            padding: 32px 16px 80px;
+            padding: 36px 18px 80px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -131,14 +131,14 @@
             max-width: 520px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 22px;
         }
 
         .main-panel-box {
             background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 28px;
-            padding: 24px 22px;
+            padding: 28px 26px;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             box-shadow:
@@ -147,7 +147,7 @@
                 0 0 16px var(--electric-glow);
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 24px;
         }
 
         .panel-header {
@@ -155,19 +155,19 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            padding-bottom: 6px;
+            padding-bottom: 10px;
         }
 
         /* لوگوی اصلی پنل با فرم کارتی ست‌شده با کارت‌ها */
         .logo-wrapper {
             position: relative;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .main-logo-outer {
             background: rgba(251, 113, 133, 0.08);
             border: 1.5px solid var(--card-border-1);
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 4px;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), 0 0 20px var(--accent-glow);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -182,11 +182,11 @@
         }
 
         .main-logo {
-            width: 92px;
-            height: 92px;
+            width: 104px;
+            height: 104px;
             background: var(--inner-card-bg);
             border: 1.5px solid var(--card-border-2);
-            border-radius: 16px;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -203,8 +203,8 @@
             position: absolute;
             bottom: -4px;
             right: -4px;
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             background-color: var(--accent-green);
             border: 3px solid var(--bar-color);
             border-radius: 50%;
@@ -220,7 +220,7 @@
         }
 
         .panel-header h1 {
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: 1px;
             text-shadow: 0 0 12px rgba(251, 113, 133, 0.45), 0 0 20px rgba(56, 189, 248, 0.35);
@@ -230,14 +230,14 @@
         }
 
         .panel-header h1 .panel-title-top {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--accent-blue);
             letter-spacing: 2px;
         }
 
         .panel-header h1 .panel-title-bottom {
-            font-size: 1.55rem;
-            background: linear-gradient(90deg, #fbcfe8, var(--accent-cherry), var(--accent-blue));
+            font-size: 1.6rem;
+            background: linear-gradient(90deg, #ffe4e6, var(--accent-cherry), var(--accent-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline-flex;
@@ -249,7 +249,7 @@
         .green-lightning {
             -webkit-text-fill-color: var(--accent-green);
             color: var(--accent-green);
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             animation: pulse-glow 1.2s infinite alternate ease-in-out;
             display: inline-block;
             filter: drop-shadow(0 0 8px var(--accent-green));
@@ -261,36 +261,34 @@
         }
 
         .panel-header p {
-            font-size: 0.84rem;
+            font-size: 0.85rem;
+            color: var(--text-sub);
             margin-top: 6px;
-            background: linear-gradient(90deg, #f9a8d4, #93c5fd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
-        /* چیدمان جمع‌تر و متعادل‌تر کارت‌ها */
+        /* هر ردیف یک کارت جمع‌تر و کشیده‌تر با حاشیه بیرونی بیشتر */
         .clients-grid-container {
             width: 100%;
-            max-width: 348px;
+            max-width: 410px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 20px;
         }
 
         .client-outer-card {
             background: rgba(251, 113, 133, 0.08);
             border: 1.5px solid var(--card-border-1);
-            border-radius: 22px;
-            padding: 4px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 2px rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
+            padding: 5px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.2);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .client-outer-card:hover {
             transform: translateY(-3px);
             border-color: var(--accent-cherry);
-            box-shadow: 0 10px 24px var(--accent-glow), inset 0 1px 3px rgba(255, 255, 255, 0.22);
+            box-shadow: 0 10px 24px var(--accent-glow), inset 0 1px 3px rgba(255, 255, 255, 0.28);
         }
 
         .client-inner-card {
@@ -298,12 +296,12 @@
             position: relative;
             background: var(--inner-card-bg);
             border: 1.5px solid var(--card-border-2);
-            border-radius: 18px;
-            padding: 15px 12px 14px;
+            border-radius: 19px;
+            padding: 20px 14px 18px;
             backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
         .card-top-center {
@@ -311,20 +309,20 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 6px;
+            gap: 9px;
         }
 
         .logo-box {
-            width: 58px;
-            height: 58px;
-            background: linear-gradient(145deg, rgba(251, 113, 133, 0.14), rgba(56, 189, 248, 0.12));
+            width: 68px;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.14);
             border: 1.5px solid rgba(56, 189, 248, 0.45);
-            border-radius: 14px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         }
 
         .logo-box img {
@@ -334,80 +332,56 @@
         }
 
         .card-top-center h2 {
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            background: linear-gradient(90deg, #fda4af, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-main);
         }
 
-        /* شبکه مربعی جمع‌وجور پلتفرم‌ها با حالت برآمدگی و رنگ چندگانه ملایم */
         .platforms-grid {
-            width: 100%;
-            max-width: 236px;
-            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 9px;
+            gap: 10px;
         }
 
         .platform-btn {
-            aspect-ratio: 1 / 1;
-            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            background: linear-gradient(155deg, rgba(251, 113, 133, 0.12), rgba(56, 189, 248, 0.08));
-            border: 1px solid rgba(251, 113, 133, 0.28);
+            gap: 5px;
+            background: var(--button-bg);
+            border: 1px solid var(--button-border);
             border-radius: 12px;
-            padding: 6px 4px;
+            padding: 12px 6px 10px 6px;
+            color: var(--text-main);
             text-decoration: none;
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            box-shadow:
-                0 6px 14px rgba(0, 0, 0, 0.45),
-                0 2px 5px rgba(251, 113, 133, 0.12),
-                inset 0 1px 1px rgba(255, 255, 255, 0.18);
             transition: all 0.2s ease;
         }
 
-        .platform-btn span {
-            background: linear-gradient(90deg, #f9a8d4, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
         .platform-btn .download-gif {
-            width: 20px;
-            height: 15px;
+            width: 18px;
+            height: 14px;
             object-fit: contain;
             border-radius: 3px;
             filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
         }
 
         .platform-btn .os-icon {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             object-fit: contain;
-            border-radius: 5px;
+            border-radius: 6px;
             filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
         }
 
         .platform-btn:hover {
-            background: linear-gradient(155deg, rgba(56, 189, 248, 0.24), rgba(251, 113, 133, 0.16));
+            background: var(--button-hover);
             border-color: var(--accent-blue);
-            transform: translateY(-3px);
-            box-shadow:
-                0 9px 18px rgba(0, 0, 0, 0.52),
-                0 0 14px var(--electric-glow),
-                inset 0 1px 2px rgba(255, 255, 255, 0.25);
-        }
-
-        .platform-btn:active {
-            transform: translateY(0);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            color: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px var(--electric-glow);
         }
 
         .enter-panel-btn {
@@ -416,25 +390,21 @@
             justify-content: center;
             gap: 6px;
             width: 100%;
-            max-width: 236px;
-            margin: 0 auto;
             text-decoration: none;
-            padding: 9px 12px;
-            border-radius: 11px;
-            font-size: 0.84rem;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
             font-weight: 700;
-            color: #fce7f3;
-            background: linear-gradient(90deg, rgba(225, 29, 72, 0.68), rgba(29, 78, 216, 0.68));
-            border: 1px solid rgba(251, 113, 133, 0.35);
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            background: linear-gradient(90deg, rgba(225, 29, 72, 0.72), rgba(29, 78, 216, 0.72));
+            border: 1px solid rgba(255, 255, 255, 0.22);
             transition: all 0.2s ease;
         }
 
         .enter-panel-btn:hover {
             border-color: var(--accent-blue);
-            color: #bae6fd;
-            box-shadow: 0 7px 16px rgba(0, 0, 0, 0.48), 0 0 14px var(--electric-glow);
-            transform: translateY(-2px);
+            box-shadow: 0 0 14px var(--electric-glow);
+            transform: translateY(-1px);
         }
 
         .info-section {
@@ -442,40 +412,38 @@
             background: rgba(20, 14, 28, 0.52);
             border: 1px solid rgba(251, 113, 133, 0.35);
             border-radius: 20px;
-            padding: 16px 14px;
+            padding: 18px 16px;
         }
 
         .info-section h3 {
-            font-size: 1.05rem;
-            margin-bottom: 12px;
-            background: linear-gradient(90deg, #fda4af, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            border-bottom: 1px solid rgba(251, 113, 133, 0.22);
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: #7dd3fc;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             padding-bottom: 8px;
         }
 
         .steps-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         .step-item {
             display: flex;
-            gap: 12px;
+            gap: 14px;
             align-items: flex-start;
         }
 
         .step-number {
             background: linear-gradient(135deg, rgba(251, 113, 133, 0.28), rgba(56, 189, 248, 0.28));
             border: 1px solid rgba(56, 189, 248, 0.5);
-            color: #93c5fd;
-            font-size: 0.82rem;
+            color: #bae6fd;
+            font-size: 0.85rem;
             font-weight: bold;
-            width: 30px;
-            height: 30px;
-            border-radius: 9px;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -483,21 +451,15 @@
         }
 
         .step-text h4 {
-            font-size: 0.92rem;
-            margin-bottom: 3px;
-            background: linear-gradient(90deg, #f9a8d4, #93c5fd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: #ffffff;
         }
 
         .step-text p {
-            font-size: 0.8rem;
+            font-size: 0.83rem;
             color: var(--text-sub);
-            line-height: 1.55;
-        }
-
-        .step-text p strong {
-            color: #fda4af;
+            line-height: 1.6;
         }
 
         .about-btn {
@@ -505,30 +467,22 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            background: linear-gradient(90deg, rgba(251, 113, 133, 0.1), rgba(56, 189, 248, 0.08));
+            background: rgba(255, 255, 255, 0.09);
             border: 1px solid rgba(251, 113, 133, 0.38);
-            padding: 11px 14px;
-            border-radius: 13px;
-            font-size: 0.92rem;
+            padding: 12px 16px;
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 0.95rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s ease;
             text-align: right;
         }
 
-        .about-btn span:first-child {
-            background: linear-gradient(90deg, #f9a8d4, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .about-btn span:last-child {
-            color: #7dd3fc;
-        }
-
         .about-btn:hover {
             background: var(--button-hover);
             border-color: var(--accent-blue);
+            color: #7dd3fc;
         }
 
         .modal-overlay {
@@ -580,33 +534,27 @@
         }
 
         .modal-header h3 {
-            background: linear-gradient(90deg, #fda4af, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #7dd3fc;
             font-size: 1.1rem;
         }
 
         .close-modal-btn {
             background: none;
             border: none;
-            color: #fda4af;
+            color: var(--text-main);
             font-size: 1.4rem;
             cursor: pointer;
             transition: color 0.2s;
         }
 
         .close-modal-btn:hover {
-            color: var(--accent-blue);
+            color: var(--accent-cherry);
         }
 
         .modal-content p {
             font-size: 0.9rem;
             color: var(--text-sub);
             line-height: 1.7;
-        }
-
-        .modal-content p strong {
-            color: #fda4af;
         }
 
         /* لینک شناور تلگرام */
@@ -618,13 +566,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background: linear-gradient(135deg, #38bdf8, #fb7185);
-            color: #f8fafc;
+            color: #ffffff;
             text-decoration: none;
-            border: 2px solid rgba(255, 255, 255, 0.42);
+            border: 2px solid rgba(255, 255, 255, 0.55);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 20px var(--electric-glow);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
@@ -635,88 +583,77 @@
         }
 
         .floating-telegram-link svg {
-            width: 24px;
-            height: 24px;
+            width: 25px;
+            height: 25px;
             fill: currentColor;
         }
 
         .panel-footer {
             text-align: center;
-            padding: 8px 0;
+            padding: 10px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .footer-github-link {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, rgba(251, 113, 133, 0.2), rgba(56, 189, 248, 0.18));
-            border: 1px solid rgba(251, 113, 133, 0.32);
-            padding: 9px 18px;
-            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(251, 113, 133, 0.22), rgba(56, 189, 248, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 10px 20px;
+            border-radius: 14px;
+            color: var(--text-main);
             text-decoration: none;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 600;
             transition: all 0.2s ease;
         }
 
-        .footer-github-link span {
-            background: linear-gradient(90deg, #f9a8d4, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
         .footer-github-link svg {
-            width: 19px;
-            height: 19px;
-            fill: #93c5fd;
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
         }
 
         .footer-github-link:hover {
-            background: rgba(56, 189, 248, 0.22);
+            background: rgba(56, 189, 248, 0.24);
             border-color: var(--accent-blue);
+            color: #7dd3fc;
             transform: translateY(-2px);
             box-shadow: 0 0 16px var(--electric-glow);
         }
 
         .footer-links {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .footer-links a {
-            background: linear-gradient(90deg, #f9a8d4, #93c5fd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-sub);
             text-decoration: none;
-            font-size: 0.78rem;
-            transition: opacity 0.2s ease;
-        }
-
-        .footer-links span {
-            color: rgba(251, 113, 133, 0.55);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
+            transition: color 0.2s ease;
         }
 
         .footer-links a:hover {
-            opacity: 0.8;
+            color: #7dd3fc;
         }
 
         .copyright {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: var(--text-sub);
             direction: ltr;
         }
 
         @media (max-width: 440px) {
             .main-panel-box {
-                padding: 20px 14px;
+                padding: 22px 18px;
             }
             .clients-grid-container {
                 max-width: 100%;
@@ -1069,4 +1006,4 @@
         }
     </script>
 </body>
-</html>
+    </html>

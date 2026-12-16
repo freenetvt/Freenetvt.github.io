@@ -22,6 +22,10 @@ jobs:
           python-version: '3.11'
 
       - name: Fetch, tag and deduplicate configs
+        env:
+          PRIVATE_SOURCES_REPO: "freenetvt/channels.list"
+          PRIVATE_SOURCES_PATH: "channels/sources.txt"
+          PRIVATE_SOURCES_TOKEN: ${{ secrets.PRIVATE_SOURCES_TOKEN }}
         run: python3 scripts/update_pool.py
 
       - name: Commit and push changes

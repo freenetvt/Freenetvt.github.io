@@ -158,24 +158,39 @@
             padding-bottom: 10px;
         }
 
+        /* لوگوی اصلی پنل با فرم کارتی ست‌شده با کارت‌ها */
         .logo-wrapper {
             position: relative;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .main-logo-outer {
+            background: rgba(251, 113, 133, 0.08);
+            border: 1.5px solid var(--card-border-1);
+            border-radius: 22px;
+            padding: 4px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), 0 0 20px var(--accent-glow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            display: block;
+            text-decoration: none;
+        }
+
+        .main-logo-outer:hover {
+            transform: translateY(-3px) scale(1.03);
+            border-color: var(--accent-cherry);
+            box-shadow: 0 12px 28px var(--accent-glow), 0 0 22px var(--electric-glow);
         }
 
         .main-logo {
-            width: 96px;
-            height: 96px;
-            background: rgba(38, 18, 36, 0.78);
+            width: 104px;
+            height: 104px;
+            background: var(--inner-card-bg);
             border: 1.5px solid var(--card-border-2);
-            border-radius: 50%;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 25px var(--accent-glow), 0 0 16px var(--electric-glow);
-            text-decoration: none;
             overflow: hidden;
-            transition: all 0.3s ease;
         }
 
         .main-logo img {
@@ -184,16 +199,10 @@
             object-fit: cover;
         }
 
-        .main-logo:hover {
-            transform: translateY(-3px) scale(1.05);
-            border-color: var(--accent-cherry);
-            box-shadow: 0 0 32px var(--accent-glow), 0 0 22px var(--electric-glow);
-        }
-
         .online-dot {
             position: absolute;
-            bottom: 4px;
-            right: 4px;
+            bottom: -4px;
+            right: -4px;
             width: 18px;
             height: 18px;
             background-color: var(--accent-green);
@@ -201,6 +210,7 @@
             border-radius: 50%;
             box-shadow: 0 0 10px var(--accent-green);
             animation: online-pulse 1.5s infinite ease-in-out;
+            z-index: 2;
         }
 
         @keyframes online-pulse {
@@ -665,8 +675,10 @@
             <!-- هدر اصلی پنل -->
             <header class="panel-header">
                 <div class="logo-wrapper">
-                    <a href="https://t.me/Freenetvt" class="main-logo" target="_blank" rel="noopener noreferrer" aria-label="Telegram Channel">
-                        <img src="logo/freenetvt.jpg">
+                    <a href="https://t.me/Freenetvt" class="main-logo-outer" target="_blank" rel="noopener noreferrer" aria-label="Telegram Channel">
+                        <div class="main-logo">
+                            <img src="logo/freenetvt.jpg" alt="FREENETVT Logo">
+                        </div>
                     </a>
                     <div class="online-dot" title="آنلاین"></div>
                 </div>

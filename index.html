@@ -297,32 +297,40 @@
             background: var(--inner-card-bg);
             border: 1.5px solid var(--card-border-2);
             border-radius: 19px;
-            padding: 20px 14px 18px;
+            padding: 18px 14px;
             backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 15px;
         }
 
-        .card-top-center {
+        /* هدر بالایی هر کارت: لوگو یک طرف و وضعیت/تاریخ به‌روزرسانی روبروش */
+        .card-top-row {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            text-align: center;
-            gap: 9px;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 2px;
+        }
+
+        .card-brand-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .logo-box {
-            width: 68px;
-            height: 68px;
+            width: 62px;
+            height: 62px;
             background: rgba(255, 255, 255, 0.14);
             border: 1.5px solid rgba(56, 189, 248, 0.45);
-            border-radius: 16px;
+            border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            flex-shrink: 0;
         }
 
         .logo-box img {
@@ -331,10 +339,37 @@
             object-fit: contain;
         }
 
-        .card-top-center h2 {
-            font-size: 1.05rem;
+        .card-brand-group h2 {
+            font-size: 1.02rem;
             font-weight: 700;
             color: var(--text-main);
+        }
+
+        .update-badge {
+            direction: rtl;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 12px;
+            padding: 7px 10px;
+            text-align: right;
+            line-height: 1.35;
+        }
+
+        .update-badge .update-label {
+            font-size: 0.68rem;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .update-badge .update-time {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            font-weight: 600;
         }
 
         .platforms-grid {
@@ -348,7 +383,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 6px;
             background: var(--button-bg);
             border: 1px solid var(--button-border);
             border-radius: 12px;
@@ -361,16 +396,16 @@
         }
 
         .platform-btn .download-gif {
-            width: 18px;
-            height: 14px;
+            width: 32px;
+            height: 32px;
             object-fit: contain;
-            border-radius: 3px;
+            border-radius: 6px;
             filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
         }
 
         .platform-btn .os-icon {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             object-fit: contain;
             border-radius: 6px;
             filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
@@ -697,11 +732,17 @@
                 <!-- ۱. کارت v2rayNG -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-top-center">
-                            <div class="logo-box">
-                                <img src="logo/v2ray.png" alt="v2rayNG Logo">
+                        <div class="card-top-row">
+                            <div class="card-brand-group">
+                                <div class="logo-box">
+                                    <img src="logo/v2ray.png" alt="v2rayNG Logo">
+                                </div>
+                                <h2>v2rayNG</h2>
                             </div>
-                            <h2>v2rayNG</h2>
+                            <div class="update-badge" data-panel="v2rayng">
+                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-time">ثبت‌نشده</span>
+                            </div>
                         </div>
                         <div class="platforms-grid">
                             <a href="#v2ray-android" class="platform-btn">
@@ -732,11 +773,17 @@
                 <!-- ۲. کارت Sing-box -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-top-center">
-                            <div class="logo-box">
-                                <img src="logo/singbox.png" alt="Sing-box Logo">
+                        <div class="card-top-row">
+                            <div class="card-brand-group">
+                                <div class="logo-box">
+                                    <img src="logo/singbox.png" alt="Sing-box Logo">
+                                </div>
+                                <h2>Sing-box</h2>
                             </div>
-                            <h2>Sing-box</h2>
+                            <div class="update-badge" data-panel="singbox">
+                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-time">ثبت‌نشده</span>
+                            </div>
                         </div>
                         <div class="platforms-grid">
                             <a id="singboxPanelLink" href="https://freenetvt.github.io/singbox/" class="platform-btn">
@@ -767,11 +814,17 @@
                 <!-- ۳. کارت Hiddify -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-top-center">
-                            <div class="logo-box">
-                                <img src="logo/hiddify.png" alt="Hiddify Logo">
+                        <div class="card-top-row">
+                            <div class="card-brand-group">
+                                <div class="logo-box">
+                                    <img src="logo/hiddify.png" alt="Hiddify Logo">
+                                </div>
+                                <h2>Hiddify</h2>
                             </div>
-                            <h2>Hiddify</h2>
+                            <div class="update-badge" data-panel="hiddify">
+                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-time">ثبت‌نشده</span>
+                            </div>
                         </div>
                         <div class="platforms-grid">
                             <a href="#hiddify-android" class="platform-btn">
@@ -802,11 +855,17 @@
                 <!-- ۴. کارت OpenVPN -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-top-center">
-                            <div class="logo-box">
-                                <img src="logo/openvpn-logo.jpg" alt="OpenVPN Logo">
+                        <div class="card-top-row">
+                            <div class="card-brand-group">
+                                <div class="logo-box">
+                                    <img src="logo/openvpn-logo.jpg" alt="OpenVPN Logo">
+                                </div>
+                                <h2>OpenVPN</h2>
                             </div>
-                            <h2>OpenVPN</h2>
+                            <div class="update-badge" data-panel="openvpn">
+                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-time">ثبت‌نشده</span>
+                            </div>
                         </div>
                         <div class="platforms-grid">
                             <a href="#openvpn-android" class="platform-btn">
@@ -837,11 +896,17 @@
                 <!-- ۵. کارت WireGuard -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-top-center">
-                            <div class="logo-box">
-                                <img src="logo/wireguard.png" alt="WireGuard Logo">
+                        <div class="card-top-row">
+                            <div class="card-brand-group">
+                                <div class="logo-box">
+                                    <img src="logo/wireguard.png" alt="WireGuard Logo">
+                                </div>
+                                <h2>WireGuard</h2>
                             </div>
-                            <h2>WireGuard</h2>
+                            <div class="update-badge" data-panel="wireguard">
+                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-time">ثبت‌نشده</span>
+                            </div>
                         </div>
                         <div class="platforms-grid">
                             <a href="#wireguard-android" class="platform-btn">
@@ -869,38 +934,44 @@
                     </div>
                 </div>
 
-                <!-- ۶. کارت پنل ششم -->
+                <!-- ۶. کارت NPV Tunnel -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-top-center">
-                            <div class="logo-box">
-                                <img src="logo/panel6.png" alt="Panel 6 Logo">
+                        <div class="card-top-row">
+                            <div class="card-brand-group">
+                                <div class="logo-box">
+                                    <img src="logo/npvtunnel.png" alt="NPV Tunnel Logo">
+                                </div>
+                                <h2>NPV Tunnel</h2>
                             </div>
-                            <h2>Panel 6</h2>
+                            <div class="update-badge" data-panel="npvtunnel">
+                                <span class="update-label">به‌روزرسانی</span>
+                                <span class="update-time">ثبت‌نشده</span>
+                            </div>
                         </div>
                         <div class="platforms-grid">
-                            <a href="#panel6-android" class="platform-btn">
+                            <a href="#npvtunnel-android" class="platform-btn">
                                 <img src="logo/logo-download.gif" alt="Download" class="download-gif">
                                 <img src="logo/android.png" alt="Android" class="os-icon">
                                 <span>Android</span>
                             </a>
-                            <a href="#panel6-ios" class="platform-btn">
+                            <a href="#npvtunnel-ios" class="platform-btn">
                                 <img src="logo/logo-download.gif" alt="Download" class="download-gif">
                                 <img src="logo/apple.jpg" alt="iOS" class="os-icon">
                                 <span>iOS</span>
                             </a>
-                            <a href="#panel6-windows" class="platform-btn">
+                            <a href="#npvtunnel-windows" class="platform-btn">
                                 <img src="logo/logo-download.gif" alt="Download" class="download-gif">
                                 <img src="logo/Windows.jpg" alt="Windows" class="os-icon">
                                 <span>Windows</span>
                             </a>
-                            <a href="#panel6-linux" class="platform-btn">
+                            <a href="#npvtunnel-linux" class="platform-btn">
                                 <img src="logo/logo-download.gif" alt="Download" class="download-gif">
                                 <img src="linux.jpg" alt="Linux" class="os-icon">
                                 <span>Linux</span>
                             </a>
                         </div>
-                        <a href="#panel6" class="enter-panel-btn">ورود به پنل ↗</a>
+                        <a href="https://freenetvt.github.io/Npvtunnel-/" class="enter-panel-btn">ورود به پنل ↗</a>
                     </div>
                 </div>
             </div>
@@ -989,6 +1060,53 @@
             el.setAttribute('href', SINGBOX_PANEL_URL);
         });
 
+        /* مقادیر پشتیبان یا دستی هر پنل؛ اگر JSON در دسترس باشد، مقدار آن جایگزین می‌شود */
+        const PANEL_UPDATES = {
+            v2rayng: null,
+            singbox: null,
+            hiddify: null,
+            openvpn: null,
+            wireguard: null,
+            npvtunnel: null
+        };
+
+        /* آدرس فایل update.json برای مخزن‌های فعال */
+        const PANEL_UPDATE_URLS = {
+            v2rayng: 'https://freenetvt.github.io/Xray.panel/update.json',
+            singbox: 'https://freenetvt.github.io/singbox/update.json',
+            hiddify: null,
+            openvpn: 'https://freenetvt.github.io/OpenVPN-/update.json',
+            wireguard: null,
+            npvtunnel: 'https://freenetvt.github.io/Npvtunnel-/update.json'
+        };
+
+        function applyUpdateBadges() {
+            document.querySelectorAll('.update-badge[data-panel]').forEach(badge => {
+                const key = badge.getAttribute('data-panel');
+                const timeEl = badge.querySelector('.update-time');
+                const val = PANEL_UPDATES[key];
+                if (timeEl) {
+                    timeEl.textContent = (val && String(val).trim()) ? String(val).trim() : 'ثبت‌نشده';
+                }
+            });
+        }
+
+        applyUpdateBadges();
+
+        Object.entries(PANEL_UPDATE_URLS).forEach(([key, url]) => {
+            if (!url) return;
+            const sep = url.includes('?') ? '&' : '?';
+            fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' })
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && typeof data.updated_at === 'string' && data.updated_at.trim()) {
+                        PANEL_UPDATES[key] = data.updated_at.trim();
+                        applyUpdateBadges();
+                    }
+                })
+                .catch(() => {});
+        });
+
         function openAboutModal() {
             const modal = document.getElementById('aboutModal');
             if (modal) modal.classList.add('active');
@@ -1006,4 +1124,4 @@
         }
     </script>
 </body>
-    </html>
+</html>

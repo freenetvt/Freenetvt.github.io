@@ -62,6 +62,7 @@
             overflow-x: hidden;
         }
 
+        /* نوارهای ثابت بالا و پایین برای یکدستی رنگ */
         .chrome-edge-top,
         .chrome-edge-bottom {
             position: fixed;
@@ -85,6 +86,7 @@
             box-shadow: 0 -4px 18px rgba(24, 11, 22, 0.9);
         }
 
+        /* هاله‌های روشن پس‌زمینه */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -123,6 +125,7 @@
             100% { transform: translate(24px, 28px) scale(1.1); }
         }
 
+        /* محتوای اصلی پنل */
         .container {
             width: 100%;
             max-width: 520px;
@@ -135,7 +138,7 @@
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 28px;
-            padding: 28px 18px;
+            padding: 28px 26px;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             box-shadow:
@@ -253,19 +256,22 @@
             margin-top: 6px;
         }
 
-        /* کارت‌های تک‌ستونه با فرم مستطیلی کشیده به سمت پایین */
+        /* هر ردیف یک کارت جمع‌تر و کشیده‌تر با حاشیه بیرونی بیشتر */
         .clients-grid-container {
+            width: 100%;
+            max-width: 410px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 18px;
+            gap: 20px;
         }
 
         .client-outer-card {
             background: rgba(251, 113, 133, 0.08);
             border: 1.5px solid var(--card-border-1);
-            border-radius: 22px;
-            padding: 4px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 5px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.2);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
@@ -280,36 +286,33 @@
             position: relative;
             background: var(--inner-card-bg);
             border: 1.5px solid var(--card-border-2);
-            border-radius: 18px;
-            padding: 20px 14px 16px;
+            border-radius: 19px;
+            padding: 20px 14px 18px;
             backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
 
-        /* لوگوی بزرگ‌تر وسط‌چین و نام انگلیسی دقیقاً زیر لوگو */
-        .card-brand-center {
+        .card-top-center {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             text-align: center;
-            gap: 8px;
-            padding-top: 4px;
+            gap: 9px;
         }
 
         .logo-box {
-            width: 72px;
-            height: 72px;
-            background: rgba(255, 255, 255, 0.11);
-            border: 1.5px solid rgba(56, 189, 248, 0.42);
-            border-radius: 18px;
+            width: 68px;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         }
 
         .logo-box img {
@@ -318,14 +321,12 @@
             object-fit: contain;
         }
 
-        .card-brand-title {
-            font-size: 1.08rem;
+        .card-top-center h2 {
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-main);
-            letter-spacing: 0.5px;
         }
 
-        /* دکمه‌های پلتفرم با ارتفاع کشیده‌تر برای نمایش گیف دانلود در بالا */
         .platforms-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -337,25 +338,32 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             background: var(--button-bg);
             border: 1px solid var(--button-border);
             border-radius: 12px;
-            min-height: 84px;
-            padding: 10px 6px;
+            padding: 12px 6px 10px 6px;
             color: var(--text-main);
             text-decoration: none;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             transition: all 0.2s ease;
         }
 
-        .platform-btn img.download-gif-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            object-fit: cover;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        .platform-btn .download-gif {
+            width: 18px;
+            height: 14px;
+            object-fit: contain;
+            border-radius: 3px;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+        }
+
+        .platform-btn .os-icon {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            border-radius: 6px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
         }
 
         .platform-btn:hover {
@@ -366,34 +374,27 @@
             box-shadow: 0 0 12px var(--electric-glow);
         }
 
-        /* دکمه کلیک‌خور ورود به پنل در پایین کارت به جای امن و سریع */
-        .panel-enter-btn {
-            grid-column: span 2;
-            direction: rtl;
+        .enter-panel-btn {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: linear-gradient(135deg, rgba(251, 113, 133, 0.24), rgba(56, 189, 248, 0.24));
-            border: 1px solid rgba(56, 189, 248, 0.55);
+            width: 100%;
+            text-decoration: none;
+            padding: 11px 14px;
             border-radius: 12px;
-            padding: 11px 12px;
-            margin-top: 2px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: #ffffff;
-            text-decoration: none;
-            text-align: center;
+            background: linear-gradient(90deg, rgba(225, 29, 72, 0.72), rgba(29, 78, 216, 0.72));
+            border: 1px solid rgba(255, 255, 255, 0.22);
             transition: all 0.2s ease;
-            cursor: pointer;
         }
 
-        .panel-enter-btn:hover {
-            background: linear-gradient(135deg, rgba(251, 113, 133, 0.38), rgba(56, 189, 248, 0.38));
+        .enter-panel-btn:hover {
             border-color: var(--accent-blue);
-            color: #7dd3fc;
-            transform: translateY(-2px);
             box-shadow: 0 0 14px var(--electric-glow);
+            transform: translateY(-1px);
         }
 
         .info-section {
@@ -546,6 +547,7 @@
             line-height: 1.7;
         }
 
+        /* لینک شناور تلگرام */
         .floating-telegram-link {
             position: fixed;
             bottom: 22px;
@@ -638,6 +640,15 @@
             color: var(--text-sub);
             direction: ltr;
         }
+
+        @media (max-width: 440px) {
+            .main-panel-box {
+                padding: 22px 18px;
+            }
+            .clients-grid-container {
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -669,222 +680,215 @@
                 <p>پنل مدیریت مرکزی کلاینت‌ها و کانفیگ‌های Freenetvt</p>
             </header>
 
-            <!-- کارت‌های کلاینت‌ها (تک‌ستونه و کشیده به سمت پایین) -->
+            <!-- کارت‌های کلاینت‌ها (از بالا به پایین در هر ردیف یک کارت) -->
             <div class="clients-grid-container">
-                <!-- ۱. کارت v2rayN (ویتوری) -->
+                <!-- ۱. کارت v2rayNG -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-brand-center">
-                            <div class="logo-box">
-                                <img src="logo/v2ray.png" alt="v2rayN Logo">
-                            </div>
-                            <div class="card-brand-title">v2rayN</div>
-                        </div>
-                        <div class="platforms-grid">
-                            <a href="#v2ray" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
-                                <span>Android</span>
-                            </a>
-                            <a href="#v2ray" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
-                                <span>iOS</span>
-                            </a>
-                            <a href="#v2ray" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
-                                <span>Windows</span>
-                            </a>
-                            <a href="#v2ray" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
-                                <span>Linux</span>
-                            </a>
-                            <a href="https://freenetvt.github.io/Xray.panel/" class="panel-enter-btn">ورود به پنل ↗</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ۲. کارت Sing-box (سینگ‌باکس) -->
-                <div class="client-outer-card">
-                    <div class="client-inner-card">
-                        <div class="card-brand-center">
-                            <div class="logo-box">
-                                <img src="logo/singbox.png" alt="Sing-box Logo">
-                            </div>
-                            <div class="card-brand-title">Sing-box</div>
-                        </div>
-                        <div class="platforms-grid">
-                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn singbox-platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
-                                <span>Android</span>
-                            </a>
-                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn singbox-platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
-                                <span>iOS</span>
-                            </a>
-                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn singbox-platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
-                                <span>Windows</span>
-                            </a>
-                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn singbox-platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
-                                <span>Linux</span>
-                            </a>
-                            <a id="singboxPanelLink" href="https://freenetvt.github.io/singbox/" class="panel-enter-btn">ورود به پنل ↗</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ۳. کارت Hiddify (هیدیفای) -->
-                <div class="client-outer-card">
-                    <div class="client-inner-card">
-                        <div class="card-brand-center">
-                            <div class="logo-box">
-                                <img src="logo/hiddify.png" alt="Hiddify Logo">
-                            </div>
-                            <div class="card-brand-title">Hiddify</div>
-                        </div>
-                        <div class="platforms-grid">
-                            <a href="#hiddify" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
-                                <span>Android</span>
-                            </a>
-                            <a href="#hiddify" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
-                                <span>iOS</span>
-                            </a>
-                            <a href="#hiddify" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
-                                <span>Windows</span>
-                            </a>
-                            <a href="#hiddify" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
-                                <span>Linux</span>
-                            </a>
-                            <a href="#hiddify" class="panel-enter-btn">ورود به پنل ↗</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ۴. کارت v2rayNG (ویتوری ان‌جی) -->
-                <div class="client-outer-card">
-                    <div class="client-inner-card">
-                        <div class="card-brand-center">
+                        <div class="card-top-center">
                             <div class="logo-box">
                                 <img src="logo/v2ray.png" alt="v2rayNG Logo">
                             </div>
-                            <div class="card-brand-title">v2rayNG</div>
+                            <h2>v2rayNG</h2>
                         </div>
                         <div class="platforms-grid">
-                            <a href="#v2rayng" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
+                            <a href="#v2ray-android" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/android.png" alt="Android" class="os-icon">
                                 <span>Android</span>
                             </a>
-                            <a href="#v2rayng" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
+                            <a href="#v2ray-ios" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/apple.jpg" alt="iOS" class="os-icon">
                                 <span>iOS</span>
                             </a>
-                            <a href="#v2rayng" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
+                            <a href="#v2ray-windows" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="windows.jpg" alt="Windows" class="os-icon">
                                 <span>Windows</span>
                             </a>
-                            <a href="#v2rayng" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
+                            <a href="#v2ray-linux" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="linux.jpg" alt="Linux" class="os-icon">
                                 <span>Linux</span>
                             </a>
-                            <a href="#v2rayng" class="panel-enter-btn">ورود به پنل ↗</a>
                         </div>
+                        <a href="https://freenetvt.github.io/Xray.panel/" class="enter-panel-btn">ورود به پنل ↗</a>
                     </div>
                 </div>
 
-                <!-- ۵. کارت OpenVPN -->
+                <!-- ۲. کارت Sing-box -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-brand-center">
+                        <div class="card-top-center">
+                            <div class="logo-box">
+                                <img src="logo/singbox.png" alt="Sing-box Logo">
+                            </div>
+                            <h2>Sing-box</h2>
+                        </div>
+                        <div class="platforms-grid">
+                            <a id="singboxPanelLink" href="https://freenetvt.github.io/singbox/" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/android.png" alt="Android" class="os-icon">
+                                <span>Android</span>
+                            </a>
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/apple.jpg" alt="iOS" class="os-icon">
+                                <span>iOS</span>
+                            </a>
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/Windows.jpg" alt="Windows" class="os-icon">
+                                <span>Windows</span>
+                            </a>
+                            <a href="https://freenetvt.github.io/singbox/" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="linux.jpg" alt="Linux" class="os-icon">
+                                <span>Linux</span>
+                            </a>
+                        </div>
+                        <a href="https://freenetvt.github.io/singbox/" class="enter-panel-btn">ورود به پنل ↗</a>
+                    </div>
+                </div>
+
+                <!-- ۳. کارت Hiddify -->
+                <div class="client-outer-card">
+                    <div class="client-inner-card">
+                        <div class="card-top-center">
+                            <div class="logo-box">
+                                <img src="logo/hiddify.png" alt="Hiddify Logo">
+                            </div>
+                            <h2>Hiddify</h2>
+                        </div>
+                        <div class="platforms-grid">
+                            <a href="#hiddify-android" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/android.png" alt="Android" class="os-icon">
+                                <span>Android</span>
+                            </a>
+                            <a href="#hiddify-ios" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/apple.jpg" alt="iOS" class="os-icon">
+                                <span>iOS</span>
+                            </a>
+                            <a href="#hiddify-windows" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/Windows.jpg" alt="Windows" class="os-icon">
+                                <span>Windows</span>
+                            </a>
+                            <a href="#hiddify-linux" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="linux.jpg" alt="Linux" class="os-icon">
+                                <span>Linux</span>
+                            </a>
+                        </div>
+                        <a href="#hiddify" class="enter-panel-btn">ورود به پنل ↗</a>
+                    </div>
+                </div>
+
+                <!-- ۴. کارت OpenVPN -->
+                <div class="client-outer-card">
+                    <div class="client-inner-card">
+                        <div class="card-top-center">
                             <div class="logo-box">
                                 <img src="logo/openvpn-logo.jpg" alt="OpenVPN Logo">
                             </div>
-                            <div class="card-brand-title">OpenVPN</div>
+                            <h2>OpenVPN</h2>
                         </div>
                         <div class="platforms-grid">
-                            <a href="#openvpn" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
+                            <a href="#openvpn-android" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/android.png" alt="Android" class="os-icon">
                                 <span>Android</span>
                             </a>
-                            <a href="#openvpn" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
+                            <a href="#openvpn-ios" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/apple.jpg" alt="iOS" class="os-icon">
                                 <span>iOS</span>
                             </a>
-                            <a href="#openvpn" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
+                            <a href="#openvpn-windows" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/Windows.jpg" alt="Windows" class="os-icon">
                                 <span>Windows</span>
                             </a>
-                            <a href="#openvpn" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
+                            <a href="#openvpn-linux" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="linux.jpg" alt="Linux" class="os-icon">
                                 <span>Linux</span>
                             </a>
-                            <a href="https://freenetvt.github.io/OpenVPN-/" class="panel-enter-btn">ورود به پنل ↗</a>
                         </div>
+                        <a href="https://freenetvt.github.io/OpenVPN-/" class="enter-panel-btn">ورود به پنل ↗</a>
                     </div>
                 </div>
 
-                <!-- ۶. کارت WireGuard -->
+                <!-- ۵. کارت WireGuard -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-brand-center">
+                        <div class="card-top-center">
                             <div class="logo-box">
                                 <img src="logo/wireguard.png" alt="WireGuard Logo">
                             </div>
-                            <div class="card-brand-title">WireGuard</div>
+                            <h2>WireGuard</h2>
                         </div>
                         <div class="platforms-grid">
-                            <a href="#wireguard" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
+                            <a href="#wireguard-android" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/android.png" alt="Android" class="os-icon">
                                 <span>Android</span>
                             </a>
-                            <a href="#wireguard" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
+                            <a href="#wireguard-ios" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/apple.jpg" alt="iOS" class="os-icon">
                                 <span>iOS</span>
                             </a>
-                            <a href="#wireguard" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
+                            <a href="#wireguard-windows" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/Windows.jpg" alt="Windows" class="os-icon">
                                 <span>Windows</span>
                             </a>
-                            <a href="#wireguard" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
+                            <a href="#wireguard-linux" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="linux.jpg" alt="Linux" class="os-icon">
                                 <span>Linux</span>
                             </a>
-                            <a href="#wireguard" class="panel-enter-btn">ورود به پنل ↗</a>
                         </div>
+                        <a href="#wireguard" class="enter-panel-btn">ورود به پنل ↗</a>
                     </div>
                 </div>
 
-                <!-- ۷. کارت Panel 6 -->
+                <!-- ۶. کارت پنل ششم -->
                 <div class="client-outer-card">
                     <div class="client-inner-card">
-                        <div class="card-brand-center">
+                        <div class="card-top-center">
                             <div class="logo-box">
                                 <img src="logo/panel6.png" alt="Panel 6 Logo">
                             </div>
-                            <div class="card-brand-title">Panel 6</div>
+                            <h2>Panel 6</h2>
                         </div>
                         <div class="platforms-grid">
-                            <a href="#panel6" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Android" class="download-gif-icon">
+                            <a href="#panel6-android" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/android.png" alt="Android" class="os-icon">
                                 <span>Android</span>
                             </a>
-                            <a href="#panel6" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download iOS" class="download-gif-icon">
+                            <a href="#panel6-ios" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/apple.jpg" alt="iOS" class="os-icon">
                                 <span>iOS</span>
                             </a>
-                            <a href="#panel6" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Windows" class="download-gif-icon">
+                            <a href="#panel6-windows" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="logo/Windows.jpg" alt="Windows" class="os-icon">
                                 <span>Windows</span>
                             </a>
-                            <a href="#panel6" class="platform-btn">
-                                <img src="logo/logo-download.gif" alt="Download Linux" class="download-gif-icon">
+                            <a href="#panel6-linux" class="platform-btn">
+                                <img src="logo/logo-download.gif" alt="Download" class="download-gif">
+                                <img src="linux.jpg" alt="Linux" class="os-icon">
                                 <span>Linux</span>
                             </a>
-                            <a href="#panel6" class="panel-enter-btn">ورود به پنل ↗</a>
                         </div>
+                        <a href="#panel6" class="enter-panel-btn">ورود به پنل ↗</a>
                     </div>
                 </div>
             </div>
@@ -897,7 +901,7 @@
                         <div class="step-number">۱</div>
                         <div class="step-text">
                             <h4>انتخاب کلاینت یا پنل موردنظر</h4>
-                            <p>روی دکمه <strong>ورود به پنل</strong> بزنید تا وارد صفحه پنل شوید یا کلاینت مناسب سیستم‌عامل خود را انتخاب کنید.</p>
+                            <p>روی کارت <strong>Sing-box</strong> بزنید تا وارد صفحه کانفیگ هوشمند شوید یا کلاینت مناسب سیستم‌عامل خود را انتخاب کنید.</p>
                         </div>
                     </div>
                     <div class="step-item">
@@ -969,7 +973,7 @@
 
     <script>
         const SINGBOX_PANEL_URL = 'https://freenetvt.github.io/singbox/';
-        document.querySelectorAll('#singboxPanelLink, .singbox-platform-btn').forEach(el => {
+        document.querySelectorAll('#singboxPanelLink, .client-outer-card:nth-child(2) .platform-btn, .client-outer-card:nth-child(2) .enter-panel-btn').forEach(el => {
             el.setAttribute('href', SINGBOX_PANEL_URL);
         });
 

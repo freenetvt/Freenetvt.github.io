@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120">
+  <defs>
+    <linearGradient id="hubBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="hubCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- خط افق / بستر پنل -->
+  <line x1="25" y1="102" x2="235" y2="102" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- پرتو نورافکن متحرک -->
+  <polygon points="130,84 42,10 218,10" fill="url(#hubBeam)">
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="-24 130 84; 24 130 84; -24 130 84"
+      dur="4.2s"
+      repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- نقاط هدف در محیط -->
+  <circle cx="65" cy="36" r="3" fill="#7dd3fc">
+    <animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="195" cy="36" r="3" fill="#a5b4fc">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- پایه و بدنه نورافکن مرکزی -->
+  <rect x="108" y="88" width="44" height="12" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="130" cy="84" r="9" fill="url(#hubCore)" stroke="#bae6fd" stroke-width="1.5"/>
+</svg>
